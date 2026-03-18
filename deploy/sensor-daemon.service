@@ -1,0 +1,26 @@
+[Unit]
+Description=BME688 Sensor Acquisition Daemon (Rust)
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/embedded/sensor-daemon
+ExecStart=/opt/embedded/sensor-daemon/target/release/sensor-daemon
+Restart=always
+RestartSec=5
+Environment="RUST_LOG=info"
+
+# Ensure GPIO and I2C access
+SupplementaryGroups=gpio i2c
+
+# Watchdog
+WatchdogSec=30
+
+# Resource limits
+MemoryMax=64M
+CPUQuota=25%
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+[Unit]
+Description=FL Edge Client — Multimodal Hazard AI (Python)
+After=network.target sensor-daemon.service
+Wants=sensor-daemon.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/embedded/fl-edge-client
+ExecStart=/opt/embedded/fl-edge-client/venv/bin/python -m src.main
+Restart=always
+RestartSec=10
+Environment="FL_CONFIG=/opt/embedded/fl-edge-client/config.yaml"
+
+# Camera access
+SupplementaryGroups=video
+
+# Resource limits (generous for PyTorch inference)
+MemoryMax=1G
+CPUQuota=75%
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,40 @@
+# Sensor Daemon Configuration
+
+[i2c]
+# I2C bus number (1 = default on Pi 5, pins 3/5)
+bus = 1
+# BME688 I2C address (0x76 or 0x77 depending on SDO pin)
+bme688_address = 0x76
+
+[polling]
+# Sensor polling rate in Hz
+rate_hz = 10
+# EMA filter smoothing factor (0.0 = no smoothing, 1.0 = no filtering)
+# Lower values = more smoothing, higher latency
+# Recommended: 0.2-0.4 for environmental sensors
+alpha = 0.3
+
+[gpio]
+# BCM pin numbers
+relay_pin = 17
+buzzer_pin = 27
+# Auto-silence buzzer after this many seconds (0 = never)
+alert_timeout_secs = 60
+
+[zmq]
+# Publish sensor data on this endpoint
+pub_endpoint = "tcp://127.0.0.1:5555"
+# Subscribe to alert commands on this endpoint
+sub_endpoint = "tcp://127.0.0.1:5556"
+
+[bme688]
+# Temperature oversampling: 1, 2, 4, 8, 16
+temp_oversampling = 4
+# Humidity oversampling: 1, 2, 4, 8, 16
+humidity_oversampling = 2
+# Pressure oversampling: 1, 2, 4, 8, 16
+pressure_oversampling = 4
+# Gas heater temperature in Celsius
+heater_temp_c = 320
+# Gas heater duration in milliseconds
+heater_duration_ms = 150

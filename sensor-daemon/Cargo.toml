@@ -1,0 +1,39 @@
+[package]
+name = "sensor-daemon"
+version = "0.1.0"
+edition = "2021"
+description = "High-frequency BME688 sensor acquisition daemon for Raspberry Pi 5"
+authors = ["Embedded Safety System"]
+
+[dependencies]
+# Raspberry Pi hardware access (I2C, GPIO)
+rppal = { version = "0.19", features = ["hal"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# ZeroMQ for IPC with Python
+zeromq = "0.4"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Configuration
+toml = "0.8"
+
+# Timestamps
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Signal handling
+ctrlc = { version = "3", features = ["termination"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+panic = "abort"

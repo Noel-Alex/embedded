@@ -1,0 +1,20 @@
+# FL Aggregation Server Configuration
+
+server:
+  address: "0.0.0.0:8080"          # Listen on all interfaces
+  num_rounds: 100                   # Total federated rounds
+  min_fit_clients: 1                # Minimum clients needed for fit
+  min_evaluate_clients: 1           # Minimum clients needed for evaluate
+  min_available_clients: 1          # Minimum clients to start a round
+  fraction_fit: 1.0                 # Fraction of clients for training
+  fraction_evaluate: 1.0            # Fraction of clients for evaluation
+
+# Checkpoint management
+checkpoint:
+  save_dir: "checkpoints"
+  save_every_n_rounds: 5           # Save aggregated model every N rounds
+
+# Logging
+logging:
+  level: "INFO"
+  file: "fl_server.log"

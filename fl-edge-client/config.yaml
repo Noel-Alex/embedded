@@ -1,0 +1,56 @@
+# FL Edge Client Configuration
+
+# ZeroMQ endpoints (must match sensor-daemon config)
+zmq:
+  sensor_endpoint: "tcp://127.0.0.1:5555"   # Subscribe to sensor data
+  alert_endpoint: "tcp://127.0.0.1:5556"     # Publish alert commands
+
+# Camera settings
+camera:
+  device_id: 0                    # /dev/video0 (Pi Camera via V4L2)
+  width: 640                      # Capture resolution (downsampled to 224x224 for model)
+  height: 480
+  fps: 10
+
+# Model configuration
+model:
+  checkpoint_path: "checkpoints/model.pt"
+  input_image_size: 224
+  num_sensor_features: 4          # temp, humidity, pressure, gas_resistance
+
+# Inference settings
+inference:
+  rate_hz: 2                      # Inference runs at 2 FPS
+  hazard_threshold: 0.85          # Probability threshold for hazard detection
+  deactivation_threshold: 0.50    # Must drop below this to deactivate alert
+  smoothing_window: 5             # Rolling average over N predictions
+  consecutive_required: 3         # Must exceed threshold N consecutive times
+
+# Sensor normalization (z-score parameters, updated during runtime)
+normalization:
+  temperature:
+    mean: 25.0
+    std: 10.0
+  humidity:
+    mean: 50.0
+    std: 20.0
+  pressure:
+    mean: 101325.0
+    std: 5000.0
+  gas_resistance:
+    mean: 50000.0
+    std: 30000.0
+
+# Federated Learning
+federated:
+  server_address: "10.0.0.1:8080"   # FL server (laptop) via WireGuard
+  training_interval_hours: 24        # Train and send weights every N hours
+  local_epochs: 3                    # Number of local training epochs per round
+  learning_rate: 0.0001
+  batch_size: 16
+  buffer_hours: 24                   # Keep last N hours of data for training
+
+# Data collection
+data:
+  save_dir: "data/collected"
+  max_buffer_size: 10000            # Maximum samples in training buffer

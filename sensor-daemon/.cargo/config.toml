@@ -1,0 +1,11 @@
+# Cross-compilation configuration for Raspberry Pi 5 (aarch64)
+# Uncomment the [build] section when cross-compiling from x86_64
+
+# [build]
+# target = "aarch64-unknown-linux-gnu"
+
+[target.aarch64-unknown-linux-gnu]
+linker = "aarch64-linux-gnu-gcc"
+
+# Native compilation on the Pi itself (no special config needed)
+# Just run: cargo build --release
